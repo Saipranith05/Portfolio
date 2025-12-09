@@ -1,0 +1,524 @@
+/* --- Global & Reset --- */
+:root {
+    --primary-color: #0077B6; /* A professional blue */
+    --accent-color: #00B4D8;
+    --background-color: #F8F9FA;
+    --text-color: #343A40;
+    --card-bg: #FFFFFF;
+    --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.08); /* Custom added for style */
+    --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.15); /* Custom added for style */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* Changed to Poppins for a modern look (Ensure link is in HTML head) */
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.section-divider {
+    border: none;
+    border-top: 1px solid #E0E0E0;
+    margin: 0 0 0 0; 
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--accent-color);
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
+
+.accent-color {
+    color: var(--accent-color);
+}
+
+.accent-bg {
+    background-color: #EEF3F7; /* Lighter shade than E9ECEF for subtle contrast */
+}
+
+/* --- 1. Header & Navigation --- */
+.header {
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Enhanced shadow */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 10px 15px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: white !important;
+    border-radius: 5px;
+    padding: 8px 15px !important;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: var(--accent-color);
+}
+
+/* --- Hero Section (Layout and Profile Picture) --- */
+.hero {
+    padding-top: 100px;
+    text-align: left; /* Override previous center alignment */
+}
+
+.hero .container {
+    /* Use Flexbox for layout to place image and text side-by-side */
+    display: flex;
+    gap: 40px;
+    align-items: center; 
+}
+
+.profile-pic-container {
+    min-width: 200px;
+    max-width: 200px;
+    height: 200px; /* Enforce square dimensions */
+    border-radius: 50%;
+    overflow: hidden;
+    /* Stylish Border and Shadow */
+    box-shadow: 0 0 0 8px var(--accent-color), 0 4px 15px rgba(0, 0, 0, 0.2); 
+    background-color: #DDEEFF; 
+    /* Center placeholder text */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.profile-pic-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+}
+
+.hero-content {
+    flex-grow: 1;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    color: var(--text-color);
+    border: none;
+    text-align: left; /* Adjust for flex layout */
+}
+
+.specialization {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.bio p {
+    max-width: none; /* Removed max-width for flex layout */
+    margin: 15px 0; /* Adjusted margins */
+    font-size: 1.05rem;
+}
+
+.metrics-grid {
+    display: flex;
+    justify-content: flex-start; /* Align left */
+    gap: 30px;
+    margin-top: 40px;
+    padding: 20px 0; /* Removed colored background */
+    border-radius: 0;
+}
+
+.metric {
+    text-align: center;
+}
+
+.metric i {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.metric h4 {
+    margin-top: 5px;
+    font-size: 0.9rem;
+    color: #6C757D;
+}
+
+.metric p {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+/* --- 2. Skills Section --- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.skill-category {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-light); /* Added custom shadow */
+    transition: box-shadow 0.3s;
+}
+
+.skill-category:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.skill-category h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    border-bottom: 1px solid #E9ECEF;
+    padding-bottom: 10px;
+}
+
+.skill-item {
+    margin-bottom: 15px;
+}
+
+.skill-item label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.progress-bar {
+    background-color: #E9ECEF;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar div {
+    height: 100%;
+    background-color: var(--accent-color);
+    transition: width 1s ease-out;
+    border-radius: 4px; /* Added rounded ends to bar */
+}
+
+
+/* --- 3. Project Showcase --- */
+.project-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow-light);
+    margin-bottom: 40px;
+    display: flex;
+    gap: 30px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.project-image {
+    flex: 1;
+    min-width: 350px;
+    height: 300px; /* Enforced height for placeholder */
+    background-color: #DDEEFF; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+.project-details {
+    flex: 2;
+    padding: 30px;
+}
+
+.project-details h3 {
+    font-size: 1.75rem;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.role {
+    font-size: 0.9rem;
+    color: #6C757D;
+    margin-bottom: 15px;
+}
+
+.problem, .solution {
+    margin-bottom: 10px;
+}
+
+.problem strong, .solution strong {
+    color: var(--text-color);
+}
+
+.tech-stack-list {
+    margin: 15px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tech-badge {
+    background-color: var(--accent-color); /* Changed to accent color */
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600; /* Bolder font weight */
+}
+
+.project-links a {
+    display: inline-block;
+    color: var(--primary-color);
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.project-links a i {
+    margin-right: 5px;
+}
+
+.learnings {
+    margin-top: 15px;
+    font-style: italic;
+    font-size: 0.95rem;
+    border-top: 1px dashed #E9ECEF;
+    padding-top: 10px;
+    color: #6C757D;
+}
+
+/* --- 4. Education Section --- */
+.timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.timeline-item {
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-left: 5px solid var(--accent-color);
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.timeline-item h3 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.institution {
+    font-style: italic;
+    color: #6C757D;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.certs-heading {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--primary-color);
+}
+
+.cert-list {
+    list-style: none;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.cert-list li {
+    font-size: 1.05rem;
+    margin: 8px 0;
+}
+
+.cert-list i {
+    color: green;
+    margin-right: 8px;
+}
+
+/* --- 5. Footer & Contact --- */
+.footer {
+    background-color: var(--text-color);
+    color: white;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.cta-text {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+}
+
+.contact-links a {
+    color: white;
+    margin: 0 15px;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.contact-links a:hover {
+    color: var(--primary-color);
+}
+
+.contact-links i {
+    margin-right: 8px;
+}
+
+.download-btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 25px;
+    transition: background-color 0.3s;
+}
+
+.download-btn:hover {
+    background-color: var(--accent-color);
+}
+
+.credit {
+    margin-top: 30px;
+    font-size: 0.8rem;
+    color: #6C757D;
+}
+
+/* --- Responsiveness (Mobile First) --- */
+
+@media (max-width: 900px) {
+    /* Stack hero content vertically on medium screens */
+    .hero .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h2 {
+        text-align: center;
+    }
+
+    .profile-pic-container {
+        margin: 0 auto 20px auto; /* Center the profile picture */
+    }
+
+    .metrics-grid {
+        justify-content: center; /* Center metrics when stacked */
+    }
+    
+    .project-card {
+        flex-direction: column;
+    }
+
+    .project-image {
+        min-height: 200px;
+        min-width: unset; /* Allow it to collapse width */
+    }
+}
+
+@media (max-width: 600px) {
+    .header .container {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .nav-links li {
+        margin: 5px 10px;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .metrics-grid {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .timeline {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ... in style.css */
+.profile-pic-container {
+    /* ... other styles for border, shadow, etc. */
+    overflow: hidden;
+}
+
+.profile-pic-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the circular container */
+    display: block;
+}
